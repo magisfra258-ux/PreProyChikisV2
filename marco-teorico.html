@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marco Teórico - Salteñas Chikis</title>
+  <script src="https://kit.fontawesome.com/a2e0e6f9f5.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+  <style>
+    :root {
+      --primary-color: #ff8f46;
+      --text-color: #333;
+      --background-color: #f5f5f5;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    nav {
+      margin-top: 1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+    }
+
+    main {
+      min-height: calc(100vh - 200px);
+    }
+
+    #marco {
+      padding: 3rem 2rem;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin: 2rem auto;
+      max-width: 900px;
+    }
+
+    #marco h2 {
+      color: var(--primary-color);
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    #marco h2::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background-color: var(--primary-color);
+      margin: 1rem auto;
+    }
+
+    #marco p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      text-align: justify;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-descargar {
+      display: block;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(255,143,70,0.3);
+    }
+
+    .btn-descargar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(255,143,70,0.4);
+    }
+
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--primary-color);
+      color: white !important;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      text-decoration: white;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(255, 143, 70, 0.3);
+      transition: all 0.3s ease;
+      margin: 2rem auto;
+      width: fit-content;
+    }
+    
+    .btn-volver:hover {
+      transform: translateY(-2px);
+      background-color: #ff7a2b;
+      box-shadow: 0 4px 10px rgba(255, 143, 70, 0.4);
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      #marco {
+        margin: 1rem;
+        padding: 2rem 1rem;
+      }
+
+      #marco h2 {
+        font-size: 2rem;
+      }
+      
+      
+    }
+  </style>
+
+ 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+
+<script>
+  async function generarPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont("helvetica");
+    doc.setFontSize(12);
+    const margenX = 20;
+    let y = 20;
+
+    // Título principal
+    doc.setFontSize(16);
+    doc.text("I. GENERALIDADES Y MARCO TEÓRICO", margenX, y);
+    y += 8;
+
+    doc.setFontSize(13);
+    doc.text("Salteñería Chikis: Emprendimiento Gastronómico de Tradición Boliviana", margenX, y);
+    y += 12;
+
+    doc.setFontSize(11);
+    const contenido = document.querySelectorAll('h2, p, ul');
+
+    contenido.forEach(elemento => {
+      if (y > 270) {
+        doc.addPage();
+        y = 20;
+      }
+
+      if (elemento.tagName === 'H2') {
+        doc.setFontSize(13);
+        doc.text(elemento.textContent, margenX, y);
+        y += 7;
+        doc.setFontSize(11);
+      } else if (elemento.tagName === 'P') {
+        const lines = doc.splitTextToSize(elemento.textContent, 170);
+        doc.text(lines, margenX, y);
+        y += lines.length * 5.5; // Ajustado
+      } else if (elemento.tagName === 'UL') {
+        elemento.querySelectorAll('li').forEach(li => {
+          const lines = doc.splitTextToSize('• ' + li.textContent, 170);
+          doc.text(lines, margenX, y);
+          y += lines.length * 5.5;
+        });
+      }
+
+      y += 3; // Pequeño espacio entre bloques
+    });
+
+    // 👉 Nueva página para planificación
+    
+    doc.setFontSize(14);
+    doc.text("8. Planificación de actividades", margenX, y);
+    y += 8;
+
+    // Tabla con espaciado compacto
+    doc.autoTable({
+      startY: y,
+      head: [['Fase', 'Actividad', 'Fecha', 'Herramienta']],
+      body: [
+        ['1', 'Recolección de datos y observación del sitio', 'Semana 1', 'Navegación web'],
+        ['2', 'Análisis FODA y benchmarking', 'Semana 2', 'Plantillas FODA'],
+        ['3', 'Propuestas de mejora', 'Semana 3', 'Canva, redes sociales'],
+        ['4', 'Informe final y entrega', 'Semana 4', 'Word, PDF']
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [255, 143, 70], textColor: 255 },
+      styles: { fontSize: 10, cellPadding: 2 }, // menos padding
+      margin: { left: 20, right: 20 }
+    });
+
+    // Pie de página centrado
+    const totalPages = doc.getNumberOfPages();
+    doc.setPage(totalPages);
+    const pageHeight = doc.internal.pageSize.height;
+    doc.setFontSize(10);
+    doc.text("© 2025 Salteñas Chikis", doc.internal.pageSize.getWidth() / 2, pageHeight - 10, { align: "center" });
+
+    doc.save("Marco_Teorico.pdf");
+  }
+</script>
+
+  
+  
+  
+
+</head>
+<body>
+  <header>
+    <h1>I. GENERALIDADES Y MARCO TEÓRICO</h1>
+    <h1>Salteñería Chikis: Emprendimiento Gastronómico de Tradición Boliviana</h1>
+
+<h2>1. Introducción</h2>
+<p>Salteñería Chikis es un emprendimiento gastronómico enfocado en la elaboración y comercialización de salteñas, un producto tradicional de la gastronomía boliviana. A través de su página web, promueve sus productos destacando ingredientes frescos, atención personalizada y un enfoque familiar que conecta con los valores tradicionales y culturales del país. Este trabajo analiza el origen, objetivos, desafíos y potencial de este proyecto dentro del contexto del emprendimiento gastronómico digital.</p>
+
+<h2>2. Antecedentes</h2>
+<p>Las salteñas forman parte esencial de la identidad culinaria boliviana. En los últimos años, se ha observado un crecimiento de emprendimientos que buscan rescatar tradiciones mediante el uso de plataformas digitales. Salteñería Chikis surge como una propuesta familiar que aprovecha estas tendencias para posicionarse en el mercado local.</p>
+
+<h2>3. Planteamiento del problema</h2>
+<p>A pesar del auge del emprendimiento digital, muchos negocios tradicionales enfrentan dificultades para adaptarse a los nuevos entornos tecnológicos y destacar en un mercado competitivo. Salteñería Chikis busca consolidar su presencia digital y aumentar su alcance manteniendo la calidad y autenticidad de su producto.</p>
+<p><strong>Problema central:</strong> Dificultad para posicionar un emprendimiento gastronómico tradicional en plataformas digitales.</p>
+<p><strong>Causas:</strong></p>
+<ul>
+<li>Estrategias de marketing digital limitadas.</li>
+<li>Conocimiento técnico en diseño y desarrollo web insuficiente.</li>
+<li>Inversión reducida en publicidad en redes sociales.</li>
+</ul>
+<p><strong>Consecuencias:</strong></p>
+<ul>
+<li>Alcance limitado del público objetivo.</li>
+<li>Disminución en las ventas.</li>
+<li>Riesgo de estancamiento o cierre del emprendimiento.</li>
+</ul>
+
+<h2>5. Formulación del problema</h2>
+<p>¿Cómo puede Salteñería Chikis mejorar su presencia digital para atraer a más clientes y consolidarse en el mercado gastronómico boliviano?</p>
+
+<h2>6. Propósito del estudio</h2>
+<p><strong>Objetivo general:</strong> Analizar el estado actual del emprendimiento Salteñería Chikis y proponer estrategias de mejora para su desarrollo digital y comercial.</p>
+<p><strong>Objetivos específicos:</strong></p>
+<ul>
+<li>Estudiar el funcionamiento actual del sitio web y sus fortalezas.</li>
+<li>Identificar debilidades en la comunicación digital.</li>
+<li>Proponer herramientas y estrategias para mejorar la presencia online.</li>
+<li>Diseñar un plan de acción para la expansión del negocio.</li>
+</ul>
+
+<h2>7. Método, medios e instrumentos de investigación</h2>
+<p>Se utilizará un enfoque cualitativo y cuantitativo, incluyendo:</p>
+
+  <p><strong>- Observación directa:</strong> Análisis del sitio web y redes sociales. </p>
+  
+  <p><strong>- Entrevistas:</strong> Conversaciones con los propietarios y clientes.</p>
+  
+  <p><strong>- Encuestas: </strong>Recopilación de opiniones de clientes actuales y potenciales.</p>
+  
+    <p><strong>- Análisis comparativo: </strong>Estudio de emprendimientos similares en el mercado.</p>
+
+    <div style="display: flex; justify-content: center; margin: 20px 0;">
+        <table style="border-collapse: collapse; width: 80%; max-width: 800px;">
+            <tr style="background-color: #ff8f46; color: white;">
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: center;">Fase</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: center;">Actividad</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: center;">Fecha</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: center;">Herramienta</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">1</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">Recolección de datos y observación del sitio web</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Semana 1</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Navegación web</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">2</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">Análisis FODA y benchmarking</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Semana 2</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Plantillas FODA</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">3</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">Propuestas de mejora</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Semana 3</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Canva, redes sociales</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">4</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">Informe final y entrega</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Semana 4</td>
+                <td style="border: 1px solid #ddd; padding: 12px; text-align: center;">Word, PDF</td>
+            </tr>
+        </table>
+    </div>
+    
+    <button onclick="generarPDF()" class="btn-descargar"><i class="fa-solid fa-download"></i>Descargar PDF
+
+    </button>
+    <a href="index.html" class="btn-volver">
+      <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+    </a>
+    
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    
+  </footer>
+</body>
+</html>
